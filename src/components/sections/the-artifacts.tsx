@@ -1,5 +1,6 @@
 import { Eye } from "@phosphor-icons/react/dist/ssr";
 import { FadeIn } from "@/components/fade-in";
+import { AnimatedPattern } from "@/components/ui/animated-pattern";
 
 interface Artifact {
   title: string;
@@ -146,97 +147,7 @@ export function TheArtifacts() {
               {/* Artifact image placeholder — ink-on-paper feel */}
               <div className="relative mb-6 aspect-[4/3] border border-zinc-200 bg-[#f5f4f0]">
                 <div className="absolute inset-0 flex items-center justify-center">
-                  {/* SVG plotter pattern placeholder */}
-                  <svg
-                    viewBox="0 0 400 300"
-                    className="h-full w-full opacity-20"
-                    fill="none"
-                    stroke="#3a3d52"
-                    strokeWidth="0.5"
-                  >
-                    {/* Generate unique patterns per artifact */}
-                    {i === 0 && (
-                      <>
-                        {[...Array(20)].map((_, j) => (
-                          <circle
-                            key={j}
-                            cx="200"
-                            cy="150"
-                            r={10 + j * 7}
-                            opacity={1 - j * 0.04}
-                          />
-                        ))}
-                      </>
-                    )}
-                    {i === 1 && (
-                      <>
-                        {[...Array(10)].map((_, j) =>
-                          [...Array(10)].map((_, k) => (
-                            <rect
-                              key={`${j}-${k}`}
-                              x={20 + k * 38}
-                              y={15 + j * 28}
-                              width={30}
-                              height={20}
-                              opacity={0.1 + ((j + k) % 5) * 0.15}
-                            />
-                          ))
-                        )}
-                      </>
-                    )}
-                    {i === 2 && (
-                      <path
-                        d={`M200,150 ${[...Array(200)]
-                          .map((_, j) => {
-                            const angle = j * 0.3;
-                            const r = j * 0.7;
-                            return `L${200 + Math.cos(angle) * r},${150 + Math.sin(angle) * r}`;
-                          })
-                          .join(" ")}`}
-                      />
-                    )}
-                    {i === 3 && (
-                      <>
-                        {[...Array(30)].map((_, j) => (
-                          <line
-                            key={j}
-                            x1={13 * j}
-                            y1="0"
-                            x2={13 * j + 40}
-                            y2="300"
-                            opacity={j % 3 === 0 ? 0.05 : 0.3}
-                          />
-                        ))}
-                      </>
-                    )}
-                    {i === 4 && (
-                      <>
-                        {[...Array(12)].map((_, j) =>
-                          [...Array(8)].map((_, k) => (
-                            <polygon
-                              key={`${j}-${k}`}
-                              points={`${17 + j * 33},${10 + k * 38} ${33 + j * 33},${10 + k * 38} ${25 + j * 33},${38 + k * 38}`}
-                              opacity={0.15 + ((j * k) % 4) * 0.12}
-                            />
-                          ))
-                        )}
-                      </>
-                    )}
-                    {i === 5 && (
-                      <>
-                        {[...Array(25)].map((_, j) => (
-                          <line
-                            key={j}
-                            x1="20"
-                            y1={12 + j * 11.5}
-                            x2={100 + Math.random() * 280}
-                            y2={12 + j * 11.5}
-                            opacity={0.3}
-                          />
-                        ))}
-                      </>
-                    )}
-                  </svg>
+                  <AnimatedPattern index={i} />
                 </div>
                 {/* Hover overlay */}
                 <div className="absolute inset-0 flex items-center justify-center bg-zinc-900/0 viscous-transition hover:bg-zinc-900/5">

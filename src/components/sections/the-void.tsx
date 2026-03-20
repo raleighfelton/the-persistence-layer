@@ -1,9 +1,11 @@
 import { ArrowDown } from "@phosphor-icons/react/dist/ssr";
+import { Waves } from "@/components/ui/waves";
 
 export function TheVoid() {
   return (
     <section className="relative min-h-screen border-b border-zinc-300 pt-16">
-      <div className="relative mx-auto flex min-h-screen max-w-[1440px] flex-col justify-between px-6 pb-12 pt-32 md:px-8 md:pt-40 lg:px-12 lg:pt-48">
+      <Waves className="pointer-events-none" />
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-[1440px] flex-col justify-between px-6 pb-12 pt-32 md:px-8 md:pt-40 lg:px-12 lg:pt-48">
         {/* Top marker */}
         <div className="fade-in-slow mb-auto">
           <span className="font-technical text-[10px] uppercase tracking-[0.2em] text-zinc-400">
@@ -19,7 +21,7 @@ export function TheVoid() {
             <span className="italic text-[#3a3d52]">decays.</span>
           </h1>
           <div className="mt-8 grid grid-cols-12 gap-0 fade-in-slow-delay-2">
-            <div className="col-span-12 md:col-span-5 md:col-start-2">
+            <div className="col-span-12 md:col-span-6 md:col-start-2">
               <p className="font-serif-display text-xl font-light leading-relaxed text-zinc-600 md:text-2xl">
                 We built a machine to catch them before they vanish. This is the
                 archive of what survived the translation from context window
