@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -39,92 +38,128 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+
+  --font-serif: 'Cormorant', 'Georgia', serif;
+  --font-technical: 'JetBrains Mono', monospace;
+  --color-archival-ink: #2c2f3a;
+  --color-archival-indigo: #3a3d52;
+  --color-paper: #faf9f6;
+  --color-paper-dark: #f0efe9;
+  --color-grid-line: #d4d3cd;
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #faf9f6;
+  --foreground: #18181b;
+  --card: #faf9f6;
+  --card-foreground: #18181b;
+  --popover: #faf9f6;
+  --popover-foreground: #18181b;
+  --primary: #18181b;
+  --primary-foreground: #faf9f6;
+  --secondary: #f0efe9;
+  --secondary-foreground: #18181b;
+  --muted: #f0efe9;
+  --muted-foreground: #71717a;
+  --accent: #3a3d52;
+  --accent-foreground: #faf9f6;
+  --destructive: #dc2626;
+  --border: #d4d3cd;
+  --input: #d4d3cd;
+  --ring: #71717a;
+  --radius: 0px;
+  --chart-1: #d4d3cd;
+  --chart-2: #71717a;
+  --chart-3: #52525b;
+  --chart-4: #3f3f46;
+  --chart-5: #27272a;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    border-radius: 0 !important;
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-cormorant), 'Cormorant', Georgia, serif;
+    background-color: #faf9f6;
   }
   html {
-    @apply font-sans;
+    scroll-behavior: smooth;
   }
+}
+
+@layer utilities {
+  .font-serif-display {
+    font-family: var(--font-cormorant), 'Cormorant', Georgia, serif;
+  }
+  .font-headline {
+    font-family: var(--font-gloock), 'Gloock', Georgia, serif;
+  }
+  .font-technical {
+    font-family: var(--font-jetbrains), 'JetBrains Mono', monospace;
+  }
+  .text-archival-ink {
+    color: var(--color-archival-ink);
+  }
+  .bg-paper {
+    background-color: var(--color-paper);
+  }
+  .bg-paper-dark {
+    background-color: var(--color-paper-dark);
+  }
+  .border-grid {
+    border-color: var(--color-grid-line);
+  }
+  .ink-blend {
+    mix-blend-mode: multiply;
+    filter: grayscale(100%) contrast(1.1);
+  }
+  .viscous-transition {
+    transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .fade-in-slow {
+    animation: fadeInUp 1000ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    opacity: 0;
+  }
+  .fade-in-slow-delay-1 {
+    animation: fadeInUp 1000ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 200ms forwards;
+    opacity: 0;
+  }
+  .fade-in-slow-delay-2 {
+    animation: fadeInUp 1000ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 400ms forwards;
+    opacity: 0;
+  }
+  .fade-in-slow-delay-3 {
+    animation: fadeInUp 1000ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 600ms forwards;
+    opacity: 0;
+  }
+  .fade-in-slow-delay-4 {
+    animation: fadeInUp 1000ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 800ms forwards;
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Paper texture overlay */
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23faf9f6'/%3E%3Crect width='1' height='1' x='0' y='0' fill='%23f5f4f0' opacity='0.3'/%3E%3Crect width='1' height='1' x='2' y='2' fill='%23f0efe9' opacity='0.2'/%3E%3C/svg%3E");
 }
